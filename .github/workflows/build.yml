@@ -54,10 +54,6 @@ jobs:
           HDRTUBE_OAUTH_CLIENT_ID: ${{ secrets.HDRTUBE_OAUTH_CLIENT_ID }}
           HDRTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.HDRTUBE_OAUTH_CLIENT_SECRET }}
         run: ./gradlew --no-daemon assembleRelease || (sleep 60 && ./gradlew --no-daemon assembleRelease) || (sleep 180 && ./gradlew --no-daemon assembleRelease)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hdrtube-apk
-          path: app/build/outputs/apk/release/app-release.apk
       - name: Publish the APK as the latest release
         env:
           GH_TOKEN: ${{ github.token }}
